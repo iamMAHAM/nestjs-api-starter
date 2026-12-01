@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1
 
 # --- deps --------------------------------------------------------------------
-FROM oven/bun:1.4.4-alpine AS deps
+FROM oven/bun:1.4.5-alpine AS deps
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --ignore-scripts
 
 # --- build -------------------------------------------------------------------
-FROM oven/bun:1.4.4-alpine AS build
+FROM oven/bun:1.4.5-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -20,7 +20,7 @@ ENV PRISMA_HIDE_UPDATE_MESSAGE=1
 CMD ["bun", "run", "db:deploy"]
 
 # --- prod deps ---------------------------------------------------------------
-FROM oven/bun:1.4.4-alpine AS prod-deps
+FROM oven/bun:1.4.5-alpine AS prod-deps
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production --ignore-scripts
