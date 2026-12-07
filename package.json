@@ -24,6 +24,8 @@
 		"db:push": "prisma db push",
 		"db:migrate": "prisma migrate dev",
 		"db:deploy": "prisma migrate deploy",
+		"db:check": "prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code",
+		"db:seed": "prisma db seed",
 		"db:studio": "prisma studio",
 		"auth:generate": "auth generate --config src/auth/auth.cli.ts --output prisma/schema.prisma",
 		"i18n:gen-types": "tsx src/i18n/scripts/gen-types.ts",

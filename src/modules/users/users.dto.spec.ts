@@ -22,7 +22,7 @@ describe('publicUserSchema', () => {
 	it('nulls out a non-https image already stored', () => {
 		const user = publicUserSchema.parse({
 			id: 'u1',
-			name: null,
+			name: 'Ada',
 			image: 'javascript:alert(1)',
 			createdAt: new Date(),
 		});

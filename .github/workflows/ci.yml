@@ -61,6 +61,8 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run db:deploy
+      - name: Fail if the schema changed without a migration
+        run: bun run db:check
       - run: bun run test:e2e
 
   docker:

@@ -12,7 +12,7 @@ import {
 // What other users may see — no email.
 export const publicUserSchema = z.object({
 	id: z.string(),
-	name: z.string().nullable(),
+	name: z.string(),
 	// Rows written before the https rule never reach a client.
 	image: z.preprocess(
 		(value) => (isHttpsUrl(value) ? value : null),

@@ -29,22 +29,25 @@ openssl rand -base64 32          # → BETTER_AUTH_SECRET
 bun install                      # also runs `prisma generate`
 docker compose up -d             # Postgres 18
 bun run db:migrate
+bun run db:seed                  # demo users (ada@, alan@, grace@example.com)
 bun run dev                      # http://localhost:4000 — docs at /docs
 ```
 
 ## Scripts
 
-| Script                                                                       | Purpose                                              |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `bun run dev`                                                                | Watch mode (tsc)                                     |
-| `bun run build` / `start`                                                    | Build, then run `dist/main.js`                       |
-| `bun run check` / `check:fix`                                                | Biome lint + format                                  |
-| `bun run check-types`                                                        | `tsc --noEmit`                                       |
-| `bun run test` / `test:e2e` / `test:cov`                                     | Vitest                                               |
-| `bun run db:generate` / `db:push` / `db:migrate` / `db:deploy` / `db:studio` | Prisma                                               |
-| `bun run auth:generate`                                                      | Regenerate the Better Auth models in `schema.prisma` |
-| `bun run i18n:gen-types`                                                     | Regenerate the translation types                     |
-| `bun run i18n:check`                                                         | Check key parity across locales                      |
+| Script                                                                       | Purpose                                                 |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `bun run dev`                                                                | Watch mode (tsc)                                        |
+| `bun run build` / `start`                                                    | Build, then run `dist/main.js`                          |
+| `bun run check` / `check:fix`                                                | Biome lint + format                                     |
+| `bun run check-types`                                                        | `tsc --noEmit`                                          |
+| `bun run test` / `test:e2e` / `test:cov`                                     | Vitest                                                  |
+| `bun run db:generate` / `db:push` / `db:migrate` / `db:deploy` / `db:studio` | Prisma                                                  |
+| `bun run db:seed`                                                            | Demo users through Better Auth (refuses in production)  |
+| `bun run db:check`                                                           | Fail if `schema.prisma` has changes no migration covers |
+| `bun run auth:generate`                                                      | Regenerate the Better Auth models in `schema.prisma`    |
+| `bun run i18n:gen-types`                                                     | Regenerate the translation types                        |
+| `bun run i18n:check`                                                         | Check key parity across locales                         |
 
 ## Layout
 
@@ -52,7 +55,8 @@ bun run dev                      # http://localhost:4000 — docs at /docs
 .
 ├── prisma/
 │   ├── schema.prisma                 models (Better Auth + your own)
-│   └── migrations/                   versioned migrations (committed)
+│   ├── migrations/                   versioned migrations (committed)
+│   └── seed.ts                       demo data, run by `db:seed` and `migrate reset`
 ├── prisma.config.ts                  Prisma 7 CLI config — holds the datasource URL
 ├── src/
 │   ├── main.ts                       bootstrap: logger, Swagger, listen
